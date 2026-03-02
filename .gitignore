@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# 環境変数・秘密情報（絶対にコミットしない）
+.env
+.env.*
+*.key
+
+# macOS
+.DS_Store
