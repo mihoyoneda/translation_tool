@@ -269,6 +269,8 @@
     .actions-bar {
       display: flex;
       justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
       margin-bottom: 28px;
     }
 
@@ -373,9 +375,9 @@
     </div>
 
     <div class="actions-bar">
-      <button class="btn btn-success" id="revise-btn" onclick="revise()">
-        改訂版を生成
-      </button>
+      <span id="copy-trans-ok" class="copy-ok" style="display:none">コピーしました！</span>
+      <button class="btn btn-neutral" onclick="copyTranslations()">全文をコピー</button>
+      <button class="btn btn-success" id="revise-btn" onclick="revise()">改訂版を生成</button>
     </div>
   </div>
 
@@ -616,6 +618,19 @@
     document.getElementById('revised-area').style.display = 'block';
     document.getElementById('revised-area').scrollIntoView({ behavior: 'smooth' });
     document.getElementById('revise-btn').disabled = false;
+  }
+
+  // --- 翻訳全文コピー ---
+  async function copyTranslations() {
+    const text = translations.join('\n\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      const ok = document.getElementById('copy-trans-ok');
+      ok.style.display = 'inline';
+      setTimeout(() => { ok.style.display = 'none'; }, 2200);
+    } catch {
+      showError('コピーに失敗しました。テキストを手動で選択してコピーしてください。');
+    }
   }
 
   // --- クリップボードコピー ---
